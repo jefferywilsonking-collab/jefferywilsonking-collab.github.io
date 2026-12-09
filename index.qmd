@@ -1,0 +1,20 @@
+---
+title: "Jeffery King"
+image: images/jeffery.jpg
+about:
+  template: jolla
+  links:
+    - icon: envelope
+      text: Email
+      href: mailto:jeking@uark.edu
+    - icon: github
+      text: GitHub
+      href: https://github.com/jefferywilsonking-collab
+    # PLACEHOLDER: LinkedIn (uncomment and fill in if Jeffery wants it)
+    # - icon: linkedin
+    #   text: LinkedIn
+    #   href: https://www.linkedin.com/in/YOUR-PROFILE/
+---
+
+Hello, I'm Jeffery King, a junior studying Industrial Engineering at the University of Arkansas. This site showcases some of my projects and the skills I've built along the way.
+
