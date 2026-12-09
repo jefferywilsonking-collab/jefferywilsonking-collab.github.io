@@ -1,0 +1,65 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Jeffery King",
+    "section": "",
+    "text": "Hello, I’m Jeffery King, a junior studying Industrial Engineering at the University of Arkansas. This site showcases some of my projects and the skills I’ve built along the way."
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Leipzig 2.0: Refighting Napoleon’s Battles with Monte Carlo Simulation\n\n\n\nJava\n\nVaadin\n\nMonte Carlo\n\nSimulation\n\nGroup Project\n\n\n\nA Java and Vaadin battle simulator that uses Europa Universalis IV combat rules and Monte Carlo simulation to predict who wins Napoleonic battles, and checks the predictions…\n\n\n\nJeffery King, Bridger Hastings, and Adrian Sayvongsa\n\n\nDec 6, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/leipzig-2/index.html",
+    "href": "posts/leipzig-2/index.html",
+    "title": "Leipzig 2.0: Refighting Napoleon’s Battles with Monte Carlo Simulation",
+    "section": "",
+    "text": "Team: Jeffery King, Bridger Hastings, and Adrian Sayvongsa\nI worked with Bridger Hastings and Adrian Sayvongsa on Leipzig 2.0, a Java and Vaadin web app that estimates how likely an attacking army is to win a historical field battle and how many casualties each side should expect. It is named after the Battle of Leipzig (1813), the largest battle of the Napoleonic Wars. A user can load one of four real battles (Leipzig 1813, Waterloo 1815, Borodino 1812 and Breitenfeld 1631) or build a custom one, change both armies and the battlefield, run the battle hundreds or thousands of times, and compare the prediction with what really happened.\nData. The combat rules, technology levels and generals come from the published land combat system of Europa Universalis IV (EU4), including its game files. Terrain penalties come from Europa Universalis V (EU5). The historical troop strengths and casualties for the preset battles come mainly from each battle’s Wikipedia article, and each artillery gun counts as its crew of eleven men, following the historian Digby Smith.\nIndustrial Engineering context. At its core, Leipzig 2.0 is a stochastic simulation and decision support tool. Each combat phase starts with a dice roll, so a single run tells you very little. Our team used Monte Carlo simulation to play the same battle many times and report a win probability, expected casualties and battle length, and then we validated the model against real historical results. That is the same way an industrial engineer checks a simulation of a factory or supply chain against real data before trusting it.\nSkills our team practiced:\n\nCustom Java classes and object oriented design: classes such as Army, General, TechLevel, Terrain, Preset, Battle, BattleResult, TurnLog and MonteCarlo\nInheritance: the user interface classes MainView and ArmyPanel extend Vaadin’s VerticalLayout\nArrayLists and arrays: the battle presets and the turn by turn battle log are stored in lists, and each army stores one count per unit type\nExternal libraries: a Vaadin web interface running on Spring Boot, built with Gradle\nResearch and data translation: turning EU4’s game files and wiki formulas into Java, with a source for every number\nGitHub workflows: a shared team repository"
+  },
+  {
+    "objectID": "posts/leipzig-2/index.html#project-summary-skills-used",
+    "href": "posts/leipzig-2/index.html#project-summary-skills-used",
+    "title": "Leipzig 2.0: Refighting Napoleon’s Battles with Monte Carlo Simulation",
+    "section": "",
+    "text": "Team: Jeffery King, Bridger Hastings, and Adrian Sayvongsa\nI worked with Bridger Hastings and Adrian Sayvongsa on Leipzig 2.0, a Java and Vaadin web app that estimates how likely an attacking army is to win a historical field battle and how many casualties each side should expect. It is named after the Battle of Leipzig (1813), the largest battle of the Napoleonic Wars. A user can load one of four real battles (Leipzig 1813, Waterloo 1815, Borodino 1812 and Breitenfeld 1631) or build a custom one, change both armies and the battlefield, run the battle hundreds or thousands of times, and compare the prediction with what really happened.\nData. The combat rules, technology levels and generals come from the published land combat system of Europa Universalis IV (EU4), including its game files. Terrain penalties come from Europa Universalis V (EU5). The historical troop strengths and casualties for the preset battles come mainly from each battle’s Wikipedia article, and each artillery gun counts as its crew of eleven men, following the historian Digby Smith.\nIndustrial Engineering context. At its core, Leipzig 2.0 is a stochastic simulation and decision support tool. Each combat phase starts with a dice roll, so a single run tells you very little. Our team used Monte Carlo simulation to play the same battle many times and report a win probability, expected casualties and battle length, and then we validated the model against real historical results. That is the same way an industrial engineer checks a simulation of a factory or supply chain against real data before trusting it.\nSkills our team practiced:\n\nCustom Java classes and object oriented design: classes such as Army, General, TechLevel, Terrain, Preset, Battle, BattleResult, TurnLog and MonteCarlo\nInheritance: the user interface classes MainView and ArmyPanel extend Vaadin’s VerticalLayout\nArrayLists and arrays: the battle presets and the turn by turn battle log are stored in lists, and each army stores one count per unit type\nExternal libraries: a Vaadin web interface running on Spring Boot, built with Gradle\nResearch and data translation: turning EU4’s game files and wiki formulas into Java, with a source for every number\nGitHub workflows: a shared team repository"
+  },
+  {
+    "objectID": "posts/leipzig-2/index.html#project-development-process",
+    "href": "posts/leipzig-2/index.html#project-development-process",
+    "title": "Leipzig 2.0: Refighting Napoleon’s Battles with Monte Carlo Simulation",
+    "section": "Project Development Process",
+    "text": "Project Development Process\nOriginal idea. Our proposal planned several unit types (pikemen, cavalry, riflemen, heavy infantry and artillery), a counter matrix, and battlefield multipliers for terrain, weather, surprise and posture. We planned to train a SMILE machine learning model on the CDB90 database of 660 historical battles, which we loaded with Tablesaw.\nHow the scope changed. We had to drop the machine learning plan, because CDB90 doesn’t record unit types like pikemen or cavalry and we couldn’t find a usable dataset with the values we needed. Our instructor also told us we couldn’t use multipliers we made up ourselves, so every number needed a published source. With our instructor’s approval, we switched to a Monte Carlo simulation built on a documented combat system.\nWe first looked at Crusader Kings III and Age of Empires II, but their battle systems were too simple and didn’t match EU4’s scale. We switched entirely to EU4’s own unit, technology and general data, so the troop values match the combat loop they were designed for, and we used EU5’s terrain penalties to fill the one gap EU4 leaves.\nRoadblocks and how we solved them:\n\nJustifying every number. We went to EU4’s game files so every value could be traced to a source, and anything we couldn’t source, like weather and surprise, we removed.\nBattles lasting weeks. EU4 counts one turn as one day, so our simulated battles lasted far longer than the real ones. Instead of changing any combat values, we changed what a turn represents, from one day to 20 minutes, so the battles end on a realistic time scale.\nBorodino predicted wrong. In our mid project check, the model got Borodino wrong. Adding the real EU4 generals to the presets fixed it.\n\nDid it match our expectations? Not exactly. We started out planning a data driven model built on a dataset and ended up with a rules based simulation that we validate against real battles. In the end that worked better, because every number in the model has a source, and the simulator predicts the real winner in all four historical battles."
+  },
+  {
+    "objectID": "posts/leipzig-2/index.html#key-features-highlights",
+    "href": "posts/leipzig-2/index.html#key-features-highlights",
+    "title": "Leipzig 2.0: Refighting Napoleon’s Battles with Monte Carlo Simulation",
+    "section": "Key Features & Highlights",
+    "text": "Key Features & Highlights\n\nBuild any battle\nThe user can load one of the four historical presets or change anything: both armies’ infantry, cavalry and artillery, tech level, morale, generals, terrain, vegetation and river crossings. There is also a custom units option, so a user can rename a unit type and change how many soldiers each one represents.\n\n\nThe battle loop\nThe heart of the program is the Battle class. Fire and shock phases alternate, and each side rolls a die at the start of every phase. Damage follows EU4’s casualty formula, adjusted by the general’s skill edge, the unit’s offense and defense values, and the terrain penalty. Combat width limits how many soldiers can fight at once, which keeps huge battles like Leipzig from ending unrealistically fast.\n\n\nMonte Carlo results compared with history\nThe MonteCarlo class copies both armies and fights the battle over and over with a seeded random number generator, then averages the results. Copying the armies matters, because otherwise the losses from one run would carry over into the next. The app shows the prediction next to the real historical result and one sample battle, so the user can see both the odds and whether the model agrees with history. Across the four presets, the simulator picks the real winner every time.\n\n\nTurn by turn log and sources tab\nFor one sample battle, a turn by turn log shows every 20 minute turn: the phase, both dice rolls, losses, morale and remaining strength. It makes the combat model transparent instead of a black box. A reference tab lists the EU4 tech levels, the rules in plain English, and every general with the EU4 file their skills came from."
+  },
+  {
+    "objectID": "posts/leipzig-2/index.html#reflection",
+    "href": "posts/leipzig-2/index.html#reflection",
+    "title": "Leipzig 2.0: Refighting Napoleon’s Battles with Monte Carlo Simulation",
+    "section": "Reflection",
+    "text": "Reflection\nI worked with Bridger Hastings and Adrian Sayvongsa on Leipzig 2.0 from the proposal through the final version, helping plan our approach and keeping the team’s meeting logs. The biggest thing I learned is how much a project can change along the way. We dropped our original machine learning plan halfway through, and at the time that felt like a setback, but it pushed our team toward a model we could back up with sources.\nMy role on the team was on the planning and organization side. I helped think through how we should approach the project as a whole, breaking a big idea into steps we could actually finish, and I kept our meeting logs and documentation so the team always knew what had been decided and what came next. Seeing the simulation come together also showed me that a program can run without errors and still give unrealistic answers, so the results have to be checked against real data.\nWorking as a team, we had to agree on decisions like dropping CDB90 and changing our data sources, and the meeting logs helped us keep track of those decisions. I feel more confident now about turning a real world system into code and adapting when the first plan doesn’t work."
+  },
+  {
+    "objectID": "posts/leipzig-2/index.html#sources",
+    "href": "posts/leipzig-2/index.html#sources",
+    "title": "Leipzig 2.0: Refighting Napoleon’s Battles with Monte Carlo Simulation",
+    "section": "Sources",
+    "text": "Sources\n\nEuropa Universalis IV Wiki pages on Land warfare, Land units and Military technology\nEuropa Universalis V Wiki pages on Combat and Location\nWikipedia articles on the Battle of Leipzig, Battle of Waterloo, Battle of Borodino and Battle of Breitenfeld (1631)\nPivka, O. von (Digby Smith). (1979). Armies of the Napoleonic Era. Taplinger Publishing.\nParadox Development Studio. (2013). Europa Universalis IV [Video game]. Paradox Interactive.\nVaadin documentation and Spring Boot documentation"
+  },
+  {
+    "objectID": "resume.html",
+    "href": "resume.html",
+    "title": "Resume",
+    "section": "",
+    "text": "Open the resume PDF in a new tab"
+  }
+]
