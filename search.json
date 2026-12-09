@@ -42,6 +42,13 @@
     "text": "Key Features & Highlights\n\nBuild any battle\nThe user can load one of the four historical presets or change anything: both armies’ infantry, cavalry and artillery, tech level, morale, generals, terrain, vegetation and river crossings. There is also a custom units option, so a user can rename a unit type and change how many soldiers each one represents.\n\n\nThe battle loop\nThe heart of the program is the Battle class. Fire and shock phases alternate, and each side rolls a die at the start of every phase. Damage follows EU4’s casualty formula, adjusted by the general’s skill edge, the unit’s offense and defense values, and the terrain penalty. Combat width limits how many soldiers can fight at once, which keeps huge battles like Leipzig from ending unrealistically fast.\n\n\nMonte Carlo results compared with history\nThe MonteCarlo class copies both armies and fights the battle over and over with a seeded random number generator, then averages the results. Copying the armies matters, because otherwise the losses from one run would carry over into the next. The app shows the prediction next to the real historical result and one sample battle, so the user can see both the odds and whether the model agrees with history. Across the four presets, the simulator picks the real winner every time.\n\n\nTurn by turn log and sources tab\nFor one sample battle, a turn by turn log shows every 20 minute turn: the phase, both dice rolls, losses, morale and remaining strength. It makes the combat model transparent instead of a black box. A reference tab lists the EU4 tech levels, the rules in plain English, and every general with the EU4 file their skills came from."
   },
   {
+    "objectID": "posts/leipzig-2/index.html#team",
+    "href": "posts/leipzig-2/index.html#team",
+    "title": "Leipzig 2.0: Refighting Napoleon’s Battles with Monte Carlo Simulation",
+    "section": "Team",
+    "text": "Team\nLeipzig 2.0 was built by a three-person team. Check out my teammates’ ePortfolios:\n\nAdrian Sayvongsa\nBridger Hastings"
+  },
+  {
     "objectID": "posts/leipzig-2/index.html#reflection",
     "href": "posts/leipzig-2/index.html#reflection",
     "title": "Leipzig 2.0: Refighting Napoleon’s Battles with Monte Carlo Simulation",
